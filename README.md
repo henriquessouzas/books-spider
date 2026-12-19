@@ -5,6 +5,8 @@
 
 Crawler em [Scrapy](https://scrapy.org/) que percorre todo o catálogo do [Books to Scrape](http://books.toscrape.com/), um site feito para praticar web scraping, e salva em JSON os livros bem avaliados e baratos.
 
+![Primeiros livros de Books.json](docs/telas/resultado.png)
+
 ## Como rodar
 
 ```bash
