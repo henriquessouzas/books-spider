@@ -1,98 +1,39 @@
 # Books Spider
 
-A web crawler built with [Scrapy](https://scrapy.org/) that extracts book data from [books.toscrape.com](http://books.toscrape.com/), applying filters by price and rating, and exporting the results to a JSON file.
+![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
+![Scrapy](https://img.shields.io/badge/Scrapy-60A839?logo=scrapy&logoColor=white)
 
----
+Crawler em [Scrapy](https://scrapy.org/) que percorre todo o catálogo do [Books to Scrape](http://books.toscrape.com/), um site feito para praticar web scraping, e salva em JSON os livros bem avaliados e baratos.
 
-## Table of Contents
-
-- [Overview](#overview)
-- [Features](#features)
-- [Requirements](#requirements)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Output](#output)
-- [Project Structure](#project-structure)
-
----
-
-## Overview
-
-Books Spider crawls all pages of the books.toscrape.com catalogue, collects structured book data, and filters results based on price and star rating criteria. The final dataset is persisted locally as a JSON file.
-
----
-
-## Features
-
-- Full pagination support — crawls all available pages automatically
-- Price filter — includes only books priced at or below £50.00
-- Rating filter — includes only books rated Four or Five stars
-- JSON export — results are saved with UTF-8 encoding and pretty-printed formatting
-
----
-
-## Requirements
-
-- Python 3.x
-- Scrapy
-
----
-
-## Installation
-
-Clone the repository and install the required dependency:
+## Como rodar
 
 ```bash
-git clone https://github.com/your-username/Books_spider.git
-cd Books_spider
+git clone https://github.com/henriquessouzas/books-spider.git
+cd books-spider
 pip install scrapy
-```
-
----
-
-## Usage
-
-Run the spider directly with Python:
-
-```bash
 python Books.py
 ```
 
-The crawler will traverse all pages and save the filtered results to `books.json` upon completion.
+O resultado é gravado em `books.json`. O repositório já traz um exemplo em [Books.json](Books.json).
 
----
+## Filtros
 
-## Output
+Entram no resultado os livros que custam até £50 **e** têm 4 ou 5 estrelas. Para mudar os critérios, edite a condição em `parse`, no arquivo [Books.py](Books.py).
 
-The output file `books.json` contains an array of objects with the following fields:
+## Dados coletados
 
-| Field | Type | Description |
+| Campo | Tipo | Descrição |
 |---|---|---|
-| `title` | string | Book title |
-| `price` | float | Price in British pounds |
-| `stars` | string | Star rating (`One` to `Five`) |
-| `availability` | string | Stock availability status |
-
-Example output:
+| `title` | texto | Título |
+| `price` | número | Preço em libras |
+| `stars` | texto | Avaliação, de `One` a `Five` |
+| `availability` | texto | Situação do estoque |
 
 ```json
-[
-    {
-        "title": "Sapiens: A Brief History of Humankind",
-        "price": 47.99,
-        "stars": "Five",
-        "availability": "In stock"
-    }
-]
-```
-
----
-
-## Project Structure
-
-```
-Books_spider/
-├── Books.py        # Spider implementation
-├── books.json      # Generated output after execution
-└── README.md       # Project documentation
+{
+    "title": "Sapiens: A Brief History of Humankind",
+    "price": 47.99,
+    "stars": "Five",
+    "availability": "In stock"
+}
 ```
